@@ -1,0 +1,95 @@
+.calendario {
+  max-width: 720px;
+  margin: 1.5rem auto;
+  text-align: center;
+}
+.calendario .contador {
+  color: #ffd166;
+}
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+@media (min-width: 640px) {
+  .rejilla {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+.casilla {
+  aspect-ratio: 1;
+  border: 2px solid #ffd166;
+  border-radius: 14px;
+  background: #c1121f;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  transition: transform 0.15s;
+}
+.casilla:nth-child(even) {
+  background: #1b5e3b;
+}
+.casilla:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+.casilla .numero {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+.casilla .icono {
+  font-size: 1.4rem;
+}
+.casilla.abierta {
+  background: #12284c;
+}
+.casilla.bloqueada {
+  background: #2a3a55;
+  border-color: #4b5d7a;
+  color: #9fb0c9;
+  cursor: not-allowed;
+}
+.fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 10;
+}
+.ventana {
+  background: #12284c;
+  border: 2px solid #ffd166;
+  border-radius: 18px;
+  padding: 1.5rem;
+  max-width: 380px;
+  width: 100%;
+}
+.ventana .dia {
+  color: #ffd166;
+  margin: 0;
+}
+.ventana .gran-icono {
+  font-size: 4rem;
+  margin: 0.3rem 0;
+}
+.ventana h3 {
+  color: #ff6b6b;
+  margin: 0 0 0.5rem;
+}
+.ventana button {
+  background: #c1121f;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}

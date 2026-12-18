@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+
+const { titulo } = Astro.props;
+
+const copos = Array.from({ length: 30 }, (_, i) => ({
+  left: (i * 37) % 100,
+  duracion: 8 + (i % 7) * 2,
+  retraso: -((i * 3) % 12),
+  tamano: 6 + (i % 4) * 3,
+}));
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <div class="nieve" aria-hidden="true">
+      {copos.map((c) => (
+        <span
+          style={`left:${c.left}%; width:${c.tamano}px; height:${c.tamano}px; animation-duration:${c.duracion}s; animation-delay:${c.retraso}s;`}
+        />
+      ))}
+    </div>
+    <slot />
+  </body>
+</html>

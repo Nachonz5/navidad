@@ -1,0 +1,51 @@
+:root {
+  --tarjeta: #12284c;
+  --dorado: #ffd166;
+  --rojo-claro: #ff6b6b;
+  --nieve: #e8f1ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--nieve);
+  background: linear-gradient(180deg, #0b1d3a 0%, #16335f 100%);
+  background-color: #16335f;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+main {
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.nieve {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nieve span {
+  position: absolute;
+  top: -20px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation-name: caer;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+@keyframes caer {
+  to {
+    transform: translateY(110vh);
+  }
+}

@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Mensaje from '../components/Mensaje.astro';
+import Pie from '../components/Pie.astro';
+import Calendario from '../components/Calendario.jsx';
+import { sorpresas } from '../data/sorpresas.js';
+
+const remitente = 'Nacho';
+---
+
+<Layout titulo="Calendario de Adviento">
+  <main>
+    <Cabecera
+      titulo="Calendario de Adviento"
+      subtitulo="Una sorpresa cada día hasta Nochebuena"
+    />
+
+    <Mensaje titulo="¡Feliz Navidad!" remitente={remitente}>
+      <p>
+        Abre una casilla cada día y descubre mensajes, deseos y memes.
+        Solo se pueden abrir los días que ya han llegado.
+      </p>
+    </Mensaje>
+
+    <Calendario client:only="react" sorpresas={sorpresas} />
+
+    <Pie remitente={remitente} />
+  </main>
+</Layout>
